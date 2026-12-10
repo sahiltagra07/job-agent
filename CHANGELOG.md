@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Job search: SmartRecruiters feeds (`sources.smartrecruiters_companies`) and company career
+  sites (`sources.career_sites`, with access `feed`, `page` or `search-only`).
+- `skills/job-search/company-sources.md`: where DoorDash, Lyft, Airbnb, Delivery Hero, Amazon,
+  Apple, Snap, Google and Revolut publish jobs, how jobagent may read each, and how to add
+  another company.
+- Big job boards are filtered by title and location from the list before any full posting
+  is fetched.
+
+### Changed
+- Platform etiquette: read career pages only where robots.txt allows; on a 403, 429, CAPTCHA
+  or robots.txt block, stop using that site and use web search instead. Never use endpoints
+  that need credentials, and never retry around a block.
+
 ## 0.3.0 — 2026-12-10
 
 ### Changed

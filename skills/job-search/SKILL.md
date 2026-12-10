@@ -19,19 +19,37 @@ the agent's apply flow).
 ## 1. Collect (sources in order of preference)
 
 1. **Public ATS job-board APIs** for companies in `sources.greenhouse_boards`,
-   `lever_companies`, `ashby_boards` and `targets.target_companies` (fetch with WebFetch):
-   - Greenhouse: `https://boards-api.greenhouse.io/v1/boards/<token>/jobs?content=true`
+   `lever_companies`, `ashby_boards`, `smartrecruiters_companies` and
+   `targets.target_companies` (fetch with WebFetch):
+   - Greenhouse: `https://boards-api.greenhouse.io/v1/boards/<token>/jobs`
+     (one posting: `.../jobs/<id>`)
    - Lever: `https://api.lever.co/v0/postings/<company>?mode=json`
    - Ashby: `https://api.ashbyhq.com/posting-api/job-board/<board>?includeCompensation=true`
-2. **Web search** (if `sources.web_search`): for each target role × location, queries like
+   - SmartRecruiters: `https://api.smartrecruiters.com/v1/companies/<id>/postings?q=<role>&limit=100`
+     (one posting: `.../postings/<postingId>`)
+
+   Big boards list hundreds of jobs. Fetch the list **without** descriptions, apply the
+   title, location and company filters from step 3 to the list, and only then fetch the
+   full posting for the survivors.
+2. **Company career sites** in `sources.career_sites` (`{ company, url, access }`). How to
+   read each known company is in [company-sources.md](company-sources.md):
+   - `feed`: fetch the company's job feed, one query per target role × location.
+   - `page`: read the careers search page and each promising posting like a person, paced.
+   - `search-only`: find postings through web search only (`"<role>" site:<careers url>`).
+     Open one only in the user's own browser while they are present; skip in unattended runs.
+   A company in `targets.target_companies` with no source configured: look it up in
+   company-sources.md, else search the web for its careers page and follow that file's
+   "Adding another company" steps. Tell the user which source you used.
+3. **Web search** (if `sources.web_search`): for each target role × location, queries like
    `"<role>" <location> jobs`, `"<role>" site:boards.greenhouse.io`,
    `"<role>" site:jobs.lever.co`, `"<role>" site:jobs.ashbyhq.com`, and one per site in
    `sources.other_sites` (e.g. `site:wellfound.com`, `site:instahyre.com`). Prefer results
    from the last 30 days.
-3. **LinkedIn** only if `sources.linkedin_assisted` is true and the user is present — hand
+4. **LinkedIn** only if `sources.linkedin_assisted` is true and the user is present — hand
    off to the `linkedin-assist` skill's search mode. Never in unattended runs.
 
-Read each promising posting's page once. Stop at `limits.pages_per_hour`.
+Read each promising posting's page once. Stop at `limits.pages_per_hour`. On a 403, a 429,
+a CAPTCHA or a robots.txt disallow, stop using that site for this run and say so in the report.
 
 ## 2. Normalise and de-duplicate
 

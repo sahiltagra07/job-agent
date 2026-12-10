@@ -8,7 +8,11 @@ browser session**, not a bot farm.
 
 1. Official public APIs and feeds — Greenhouse, Lever, Ashby job-board APIs, company RSS,
    Adzuna API.
-2. Company career pages, read like a person would.
+2. Company career pages, read like a person would — only where the site's robots.txt allows
+   those pages. Where it doesn't, or the site answers 403 or 429, use web search results
+   instead and open postings only in the user's own browser while they are present. Never
+   use endpoints that need a login, CSRF token or other credentials, and never retry
+   around a block.
 3. General web search results.
 4. Logged-in platforms (LinkedIn etc.) — **assisted mode only**, see below.
 
