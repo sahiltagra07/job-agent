@@ -9,7 +9,10 @@ h1 { font-size: 20pt; margin: 0 0 2pt; letter-spacing: -0.2pt; }
 .contact span + span::before { content: " · "; }
 h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: 1pt; color: #555; border-bottom: 0.75pt solid #ccc; padding-bottom: 2pt; margin: 12pt 0 6pt; }
 .summary { margin: 0; }
-.entry { margin-bottom: 8pt; break-inside: avoid; }
+.entry { margin-bottom: 8pt; }
+.entry-head { break-after: avoid; page-break-after: avoid; }
+li { break-inside: avoid; }
+h2 { break-after: avoid; page-break-after: avoid; }
 .entry-head { display: flex; justify-content: space-between; gap: 12pt; }
 .entry-title { font-weight: 600; }
 .entry-dates { color: #555; white-space: nowrap; font-size: 9.5pt; }

@@ -87,7 +87,7 @@
     "resume": {
       "type": "object",
       "properties": {
-        "max_pages": { "type": "number", "default": 1 },
+        "max_pages": { "type": "number", "description": "If unset: 2 for 10+ years of experience or leadership roles, 1 otherwise" },
         "template": { "type": "string", "default": "templates/resume.css" },
         "formats": { "type": "array", "items": { "enum": ["pdf", "docx"] }, "default": ["pdf"] }
       }
