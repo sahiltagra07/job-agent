@@ -1,6 +1,6 @@
 # Roadmap
 
-## v0.1 — skills, rules, agent (this release)
+## v0.1 — skills, rules, agent
 
 - [x] Career record schema (JSON Resume field names + ids, evidence, `can_claim`)
 - [x] Preferences, job analysis and tailored-resume schemas
@@ -10,13 +10,22 @@
 - [x] Daily headless run + scheduling docs
 - [x] Test suite + CI (Node 18/20/22)
 
-## v0.2 — local dashboard
+## v0.2 — local dashboard and review (this release)
 
-- [ ] `apps/dashboard` (Vite + React): persona questionnaire (objective → subjective), job
-      queue with fit scores, side-by-side resume diff vs record, one-click approve/skip,
-      tracker board. Reads/writes `~/.jobagent` through a tiny local API.
+- [x] `ja dashboard`: zero-dependency local page (127.0.0.1 only, per-process token,
+      origin + Host checks): pipeline board, fit scores, follow-up digests
+- [x] Application review: exact resume PDF, cover letter and sourced form answers;
+      Approve / Request changes / Skip recorded in `jobs/<id>/review.json`
+- [x] Approvals bound to a fingerprint of the reviewed files — any change clears them
+- [x] "Request changes" → background redraft (`ja revise`) with no browser tools
+- [x] `ja demo`: fictional pipeline for trying the dashboard
+- [x] `ja posting-guard` + `rules/untrusted-content.md`: postings are data, not instructions
+- [x] Daily scan fixes: runs from `~/.jobagent/bin` (macOS privacy), loads the plugin via
+      `--plugin-dir`; `ja` falls back to the installed plugin
+- [x] Tests for review, revise and the dashboard API; CI privacy check
+- [ ] Persona questionnaire and resume-vs-record diff in the dashboard
 - [ ] Approval tokens: submits require a token minted only by the dashboard/CLI prompt —
-      makes the approval gate enforceable in code, not just in instructions.
+      makes the approval gate enforceable in code, not just in instructions
 
 ## v0.3 — MCP server and adapters
 
@@ -36,6 +45,8 @@
 - [ ] ATS form-filling profiles (Greenhouse, Lever, Workday)
 - [ ] Hooks: block `Write` to `record.json` outside the persona skill; block browser
       clicks on submit buttons without an approval token
+- [ ] Attended LinkedIn capture: save a posting you're reading in your own browser tab
+      straight into `jobs/<id>/jd.md` (for sites that block automated fetches)
 
 ## Ideas
 

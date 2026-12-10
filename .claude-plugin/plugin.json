@@ -1,10 +1,13 @@
 {
   "name": "jobagent",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A local, honest job-search agent: builds your career record, finds and scores jobs, tailors resumes without inventing anything, and helps you apply with you approving every submit.",
   "author": {
-    "name": "jobagent contributors"
+    "name": "Sahil Tagra",
+    "url": "https://github.com/sahiltagra07"
   },
+  "homepage": "https://github.com/sahiltagra07/job-agent",
+  "repository": "https://github.com/sahiltagra07/job-agent",
   "license": "MIT",
   "keywords": ["job-search", "resume", "career", "linkedin", "agent", "skills"]
 }

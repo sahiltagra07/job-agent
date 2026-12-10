@@ -1,6 +1,6 @@
 {
   "name": "jobagent",
-  "owner": { "name": "jobagent contributors" },
+  "owner": { "name": "Sahil Tagra" },
   "plugins": [
     {
       "name": "jobagent",
