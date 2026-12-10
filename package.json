@@ -1,6 +1,6 @@
 {
   "name": "jobagent",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A local, honest job-search agent built from skills: career record, job search, fit scoring, truthful resume tailoring, assisted applying.",
   "license": "MIT",
   "type": "module",

@@ -1,6 +1,6 @@
 {
   "name": "jobagent",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A local, honest job-search agent: builds your career record, finds and scores jobs, tailors resumes without inventing anything, and helps you apply with you approving every submit.",
   "author": {
     "name": "Sahil Tagra",

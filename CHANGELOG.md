@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 — 2026-12-10
 
 ### Changed
 - Dashboard redesign: new layout and spacing, light and dark themes with a toggle, a fit
