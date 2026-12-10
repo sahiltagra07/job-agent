@@ -12,6 +12,13 @@
   is fetched.
 
 ### Changed
+- Resume tailoring: a method aimed at what gets a resume picked (ATS keyword match, then a
+  recruiter's skim of page 1). Map each requirement to record evidence, keep must-haves and
+  numbers on page 1, use the job's own words where they mean the same, report keyword
+  coverage, and refresh the fit score when the record has improved. 2 pages by default for
+  10+ years or leadership roles.
+- Resume template: long roles can now split across pages (titles stay with their first
+  bullet), so page 1 is no longer left part-empty.
 - Platform etiquette: read career pages only where robots.txt allows; on a 403, 429, CAPTCHA
   or robots.txt block, stop using that site and use web search instead. Never use endpoints
   that need credentials, and never retry around a block.
