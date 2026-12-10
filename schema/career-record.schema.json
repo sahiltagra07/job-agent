@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jobagent/jobagent/schema/career-record.schema.json",
+  "title": "jobagent career record",
+  "description": "The single source of truth about the user. Field names follow JSON Resume (basics, work, projects, education, skills, certificates) so it can be imported/exported; entries add ids, evidence and claimability.",
+  "type": "object",
+  "required": ["version", "basics", "work", "skills"],
+  "properties": {
+    "version": { "const": 1 },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "basics": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "label": { "type": "string", "description": "Headline, e.g. 'Mobile engineer (React Native, iOS)'" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "location": {
+          "type": "object",
+          "properties": { "city": { "type": "string" }, "region": { "type": "string" }, "countryCode": { "type": "string" } }
+        },
+        "summary": { "type": "string" },
+        "profiles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": { "network": { "type": "string" }, "username": { "type": "string" }, "url": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "work": { "type": "array", "items": { "$ref": "#/$defs/role" } },
+    "projects": { "type": "array", "items": { "$ref": "#/$defs/project" } },
+    "education": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "institution"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "institution": { "type": "string" },
+          "area": { "type": "string" },
+          "studyType": { "type": "string" },
+          "startDate": { "$ref": "#/$defs/date" },
+          "endDate": { "$ref": "#/$defs/date" },
+          "score": { "type": "string" }
+        }
+      }
+    },
+    "certificates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "name": { "type": "string" },
+          "issuer": { "type": "string" },
+          "date": { "$ref": "#/$defs/date" },
+          "url": { "type": "string" }
+        }
+      }
+    },
+    "skills": { "type": "array", "items": { "$ref": "#/$defs/skill" } },
+    "stories": {
+      "description": "STAR stories for interviews and cover letters. Every story cites record entries.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "sources"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "title": { "type": "string" },
+          "situation": { "type": "string" },
+          "task": { "type": "string" },
+          "action": { "type": "string" },
+          "result": { "type": "string" },
+          "themes": { "type": "array", "items": { "type": "string" }, "description": "e.g. leadership, conflict, failure, performance, ambiguity" },
+          "sources": { "type": "array", "items": { "$ref": "#/$defs/id" }, "minItems": 1 }
+        }
+      }
+    },
+    "values": {
+      "description": "Subjective answers from the persona interview: how the user likes to work, motivations, what they avoid. Used for fit scoring and cover letters, never as resume claims.",
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+    "date": { "type": "string", "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$", "description": "YYYY, YYYY-MM or YYYY-MM-DD" },
+    "claim": {
+      "enum": ["yes", "with-caveat", "no"],
+      "description": "yes: may claim freely. with-caveat: only with the caveat wording. no: never claim (recorded so the agent knows it's a gap)."
+    },
+    "highlight": {
+      "type": "object",
+      "required": ["id", "text"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "text": { "type": "string", "description": "The fact in the user's words, including any numbers." },
+        "metrics": { "type": "array", "items": { "type": "string" }, "description": "Numbers the user confirmed, e.g. '40%', '1.2M users'" },
+        "skills": { "type": "array", "items": { "type": "string" }, "description": "Skill names this highlight demonstrates" },
+        "evidence": { "type": "string", "description": "How the user knows it: link, doc, 'my own estimate', etc." },
+        "confidence": { "enum": ["confirmed", "approximate"], "description": "approximate numbers must be written with ~ or 'about'" }
+      }
+    },
+    "role": {
+      "type": "object",
+      "required": ["id", "name", "position", "startDate"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "description": "Company name exactly as it should appear" },
+        "position": { "type": "string" },
+        "location": { "type": "string" },
+        "employmentType": { "enum": ["full-time", "part-time", "contract", "freelance", "internship"] },
+        "startDate": { "$ref": "#/$defs/date" },
+        "endDate": { "$ref": "#/$defs/date" },
+        "summary": { "type": "string" },
+        "highlights": { "type": "array", "items": { "$ref": "#/$defs/highlight" } }
+      }
+    },
+    "project": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "url": { "type": "string" },
+        "startDate": { "$ref": "#/$defs/date" },
+        "endDate": { "$ref": "#/$defs/date" },
+        "roles": { "type": "array", "items": { "type": "string" } },
+        "highlights": { "type": "array", "items": { "$ref": "#/$defs/highlight" } }
+      }
+    },
+    "skill": {
+      "type": "object",
+      "required": ["id", "name", "can_claim"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string" },
+        "aliases": { "type": "array", "items": { "type": "string" }, "description": "Other names the same skill goes by, e.g. RN for React Native" },
+        "category": { "type": "string" },
+        "level": { "enum": ["learning", "working", "strong", "expert"] },
+        "years": { "type": "number" },
+        "last_used": { "$ref": "#/$defs/date" },
+        "can_claim": { "$ref": "#/$defs/claim" },
+        "caveat": { "type": "string", "description": "Required wording when can_claim is with-caveat, e.g. 'working knowledge'" },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/id" }, "description": "Highlight/project ids that show this skill" }
+      }
+    }
+  }
+}

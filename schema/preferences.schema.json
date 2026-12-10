@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jobagent/jobagent/schema/preferences.schema.json",
+  "title": "jobagent preferences",
+  "type": "object",
+  "required": ["version", "targets", "filters", "limits", "autonomy"],
+  "properties": {
+    "version": { "const": 1 },
+    "targets": {
+      "type": "object",
+      "properties": {
+        "roles": { "type": "array", "items": { "type": "string" }, "description": "Job titles to search for" },
+        "seniority": { "type": "array", "items": { "enum": ["intern", "junior", "mid", "senior", "staff", "principal", "lead", "manager"] } },
+        "locations": { "type": "array", "items": { "type": "string" } },
+        "work_mode": { "type": "array", "items": { "enum": ["remote", "hybrid", "onsite"] } },
+        "industries": { "type": "array", "items": { "type": "string" } },
+        "company_size": { "type": "array", "items": { "enum": ["startup", "scaleup", "mid", "enterprise"] } },
+        "target_companies": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "filters": {
+      "type": "object",
+      "properties": {
+        "min_salary": { "type": "number" },
+        "salary_currency": { "type": "string", "default": "INR" },
+        "salary_period": { "enum": ["year", "month", "hour"], "default": "year" },
+        "max_years_required": { "type": "number", "description": "Skip jobs asking for more years than this" },
+        "exclude_companies": { "type": "array", "items": { "type": "string" } },
+        "exclude_keywords": { "type": "array", "items": { "type": "string" } },
+        "dealbreakers": { "type": "array", "items": { "type": "string" }, "description": "Free text, checked by the analyzer, e.g. 'no on-call', 'no relocation'" },
+        "min_fit_score": { "type": "number", "default": 60 }
+      }
+    },
+    "application_answers": {
+      "description": "Standard answers for application forms. Unknown questions go to the user.",
+      "type": "object",
+      "properties": {
+        "notice_period_days": { "type": "number" },
+        "work_authorization": { "type": "string" },
+        "willing_to_relocate": { "type": "boolean" },
+        "expected_salary": { "type": "string" },
+        "current_salary_disclosure": { "enum": ["share", "decline"], "default": "decline" }
+      },
+      "additionalProperties": { "type": ["string", "number", "boolean"] }
+    },
+    "sources": {
+      "type": "object",
+      "description": "Which job sources are enabled",
+      "properties": {
+        "web_search": { "type": "boolean", "default": true },
+        "greenhouse_boards": { "type": "array", "items": { "type": "string" }, "description": "Board tokens, e.g. 'stripe'" },
+        "lever_companies": { "type": "array", "items": { "type": "string" } },
+        "ashby_boards": { "type": "array", "items": { "type": "string" } },
+        "linkedin_assisted": { "type": "boolean", "default": false },
+        "other_sites": { "type": "array", "items": { "type": "string" }, "description": "e.g. naukri.com, wellfound.com, instahyre.com" }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "applications_per_day": { "type": "number", "default": 15 },
+        "messages_per_day": { "type": "number", "default": 10 },
+        "pages_per_hour": { "type": "number", "default": 60 },
+        "digest_size": { "type": "number", "default": 10 }
+      }
+    },
+    "autonomy": {
+      "enum": ["approve-each", "approve-batch"],
+      "default": "approve-each",
+      "description": "How submits/sends are approved. Unattended runs never submit regardless."
+    },
+    "resume": {
+      "type": "object",
+      "properties": {
+        "max_pages": { "type": "number", "default": 1 },
+        "template": { "type": "string", "default": "templates/resume.css" },
+        "formats": { "type": "array", "items": { "enum": ["pdf", "docx"] }, "default": ["pdf"] }
+      }
+    }
+  }
+}

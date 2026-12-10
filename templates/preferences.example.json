@@ -1,0 +1,50 @@
+{
+  "$schema": "../schema/preferences.schema.json",
+  "version": 1,
+  "targets": {
+    "roles": ["React Native Engineer", "Mobile Engineer", "iOS Engineer"],
+    "seniority": ["mid", "senior"],
+    "locations": ["Bengaluru", "Remote (India)"],
+    "work_mode": ["remote", "hybrid"],
+    "industries": [],
+    "company_size": ["startup", "scaleup", "mid"],
+    "target_companies": []
+  },
+  "filters": {
+    "min_salary": 0,
+    "salary_currency": "INR",
+    "salary_period": "year",
+    "max_years_required": 8,
+    "exclude_companies": [],
+    "exclude_keywords": ["unpaid", "commission only"],
+    "dealbreakers": [],
+    "min_fit_score": 60
+  },
+  "application_answers": {
+    "notice_period_days": 30,
+    "work_authorization": "",
+    "willing_to_relocate": false,
+    "expected_salary": "",
+    "current_salary_disclosure": "decline"
+  },
+  "sources": {
+    "web_search": true,
+    "greenhouse_boards": [],
+    "lever_companies": [],
+    "ashby_boards": [],
+    "linkedin_assisted": false,
+    "other_sites": ["wellfound.com", "instahyre.com", "naukri.com"]
+  },
+  "limits": {
+    "applications_per_day": 15,
+    "messages_per_day": 10,
+    "pages_per_hour": 60,
+    "digest_size": 10
+  },
+  "autonomy": "approve-each",
+  "resume": {
+    "max_pages": 1,
+    "template": "templates/resume.css",
+    "formats": ["pdf"]
+  }
+}

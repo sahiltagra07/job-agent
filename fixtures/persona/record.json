@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-01T10:00:00+05:30",
+  "basics": {
+    "name": "Asha Verma",
+    "label": "Mobile engineer (React Native, iOS)",
+    "email": "asha.verma@example.com",
+    "phone": "+91-00000-00000",
+    "location": { "city": "Pune", "region": "MH", "countryCode": "IN" },
+    "summary": "Mobile engineer with 5 years building consumer apps in React Native and Swift.",
+    "profiles": [
+      { "network": "GitHub", "username": "asha-example", "url": "https://github.com/asha-example" }
+    ]
+  },
+  "work": [
+    {
+      "id": "w.lumen",
+      "name": "Lumen Health (fictional)",
+      "position": "Senior Mobile Engineer",
+      "location": "Pune",
+      "employmentType": "full-time",
+      "startDate": "2023-04",
+      "highlights": [
+        {
+          "id": "w.lumen.h1",
+          "text": "Led migration of 14 legacy screens from a WebView shell to React Native, cutting crash rate from 2.1% to 0.4%.",
+          "metrics": ["14", "2.1%", "0.4%"],
+          "skills": ["React Native", "TypeScript"],
+          "evidence": "Crashlytics dashboard, Q3 2024 review",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "w.lumen.h2",
+          "text": "Built an OpenAPI code-generation pipeline for the app's networking layer, removing hand-written API clients.",
+          "skills": ["OpenAPI", "TypeScript", "CI/CD"],
+          "confidence": "confirmed"
+        },
+        {
+          "id": "w.lumen.h3",
+          "text": "Mentored 3 junior engineers through weekly pairing sessions.",
+          "metrics": ["3"],
+          "skills": ["Mentoring"],
+          "confidence": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "w.kite",
+      "name": "Kite Commerce (fictional)",
+      "position": "Mobile Engineer",
+      "location": "Bengaluru",
+      "employmentType": "full-time",
+      "startDate": "2021-06",
+      "endDate": "2023-03",
+      "highlights": [
+        {
+          "id": "w.kite.h1",
+          "text": "Shipped the iOS checkout flow in Swift and SwiftUI used by about 200k monthly users.",
+          "metrics": ["200k"],
+          "skills": ["Swift", "SwiftUI", "iOS"],
+          "confidence": "approximate"
+        },
+        {
+          "id": "w.kite.h2",
+          "text": "Reduced app launch time by 30% by deferring analytics SDK initialisation.",
+          "metrics": ["30%"],
+          "skills": ["Performance", "iOS"],
+          "confidence": "confirmed"
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "p.plantpal",
+      "name": "PlantPal (fictional side project)",
+      "description": "Open-source React Native app for plant-care reminders.",
+      "url": "https://github.com/asha-example/plantpal",
+      "startDate": "2024-01",
+      "highlights": [
+        {
+          "id": "p.plantpal.h1",
+          "text": "Published to the Play Store; 1,200 installs with offline-first sync built on SQLite.",
+          "metrics": ["1,200"],
+          "skills": ["React Native", "SQLite", "Offline-first"],
+          "confidence": "confirmed"
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "e.btech",
+      "institution": "Example Institute of Technology (fictional)",
+      "area": "Computer Engineering",
+      "studyType": "B.Tech",
+      "startDate": "2017",
+      "endDate": "2021"
+    }
+  ],
+  "certificates": [],
+  "skills": [
+    { "id": "s.rn", "name": "React Native", "aliases": ["RN"], "category": "Mobile", "level": "expert", "years": 4, "last_used": "2026-12", "can_claim": "yes", "evidence": ["w.lumen.h1", "p.plantpal.h1"] },
+    { "id": "s.ts", "name": "TypeScript", "category": "Languages", "level": "strong", "years": 4, "can_claim": "yes", "evidence": ["w.lumen.h1", "w.lumen.h2"] },
+    { "id": "s.swift", "name": "Swift", "category": "Languages", "level": "strong", "years": 2, "last_used": "2023-03", "can_claim": "yes", "evidence": ["w.kite.h1"] },
+    { "id": "s.swiftui", "name": "SwiftUI", "category": "Mobile", "level": "working", "years": 2, "can_claim": "yes", "evidence": ["w.kite.h1"] },
+    { "id": "s.openapi", "name": "OpenAPI", "aliases": ["Swagger"], "category": "Tooling", "level": "working", "can_claim": "yes", "evidence": ["w.lumen.h2"] },
+    { "id": "s.kotlin", "name": "Kotlin", "category": "Languages", "level": "learning", "can_claim": "with-caveat", "caveat": "working knowledge" },
+    { "id": "s.flutter", "name": "Flutter", "category": "Mobile", "can_claim": "no" },
+    { "id": "s.mentoring", "name": "Mentoring", "category": "Leadership", "can_claim": "yes", "evidence": ["w.lumen.h3"] }
+  ],
+  "stories": [
+    {
+      "id": "st.crash",
+      "title": "Cutting crash rate during the RN migration",
+      "situation": "Legacy WebView screens caused most crashes.",
+      "task": "Migrate without a feature freeze.",
+      "action": "Migrated screen by screen behind feature flags with crash monitoring per screen.",
+      "result": "Crash rate fell from 2.1% to 0.4% across 14 screens.",
+      "themes": ["performance", "ownership", "ambiguity"],
+      "sources": ["w.lumen.h1"]
+    }
+  ],
+  "values": {
+    "motivation": "Shipping things real people use daily.",
+    "avoid": "Long on-call rotations; pure maintenance roles."
+  }
+}

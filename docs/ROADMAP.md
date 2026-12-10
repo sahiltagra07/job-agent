@@ -1,0 +1,44 @@
+# Roadmap
+
+## v0.1 — skills, rules, agent (this release)
+
+- [x] Career record schema (JSON Resume field names + ids, evidence, `can_claim`)
+- [x] Preferences, job analysis and tailored-resume schemas
+- [x] Rules: truthfulness, approval gates, privacy, platform etiquette, data layout
+- [x] 10 skills, `job-agent` subagent, 8 commands
+- [x] Honesty validator, tracker, job ids, HTML/PDF renderer, `ja` launcher — zero dependencies
+- [x] Daily headless run + scheduling docs
+- [x] Test suite + CI (Node 18/20/22)
+
+## v0.2 — local dashboard
+
+- [ ] `apps/dashboard` (Vite + React): persona questionnaire (objective → subjective), job
+      queue with fit scores, side-by-side resume diff vs record, one-click approve/skip,
+      tracker board. Reads/writes `~/.jobagent` through a tiny local API.
+- [ ] Approval tokens: submits require a token minted only by the dashboard/CLI prompt —
+      makes the approval gate enforceable in code, not just in instructions.
+
+## v0.3 — MCP server and adapters
+
+- [ ] `packages/mcp-server`: expose search adapters, tracker, validator and renderer as MCP
+      tools so any MCP client (not only Claude Code) can drive jobagent.
+- [ ] Source adapters as code: Greenhouse, Lever, Ashby, RSS, Adzuna — with fetch-level
+      rate limits; a documented adapter interface for community sources.
+- [ ] Cheap pre-ranking in code (skill/alias overlap) before any model call.
+- [ ] Browser package: Playwright over CDP to the user's own Chrome profile, with pacing,
+      caps and CAPTCHA stop built in.
+
+## v0.4 — more of the pipeline
+
+- [ ] DOCX rendering and more resume themes
+- [ ] JSON Resume import/export
+- [ ] Gmail/Outlook status detection (opt-in), calendar events for interviews
+- [ ] ATS form-filling profiles (Greenhouse, Lever, Workday)
+- [ ] Hooks: block `Write` to `record.json` outside the persona skill; block browser
+      clicks on submit buttons without an approval token
+
+## Ideas
+
+- Model-agnostic runner (any OpenAI-compatible or local model) for the non-Claude path
+- Salary benchmarking and offer comparison
+- Skill-gap learning plans from rejected/stretch roles

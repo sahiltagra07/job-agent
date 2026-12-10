@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jobagent/jobagent/schema/job-analysis.schema.json",
+  "title": "jobagent job analysis",
+  "type": "object",
+  "required": ["job_id", "title", "company", "fit_score", "requirements", "recommendation"],
+  "properties": {
+    "job_id": { "type": "string" },
+    "url": { "type": "string" },
+    "title": { "type": "string" },
+    "company": { "type": "string" },
+    "location": { "type": "string" },
+    "work_mode": { "enum": ["remote", "hybrid", "onsite", "unknown"] },
+    "seniority": { "type": "string" },
+    "salary": { "type": "string", "description": "As stated in the posting, or 'not stated'" },
+    "posted_at": { "type": "string" },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["text", "kind", "match"],
+        "properties": {
+          "text": { "type": "string" },
+          "kind": { "enum": ["must", "nice"] },
+          "match": { "enum": ["strong", "partial", "caveat", "gap"] },
+          "evidence": { "type": "array", "items": { "type": "string" }, "description": "Record ids supporting the match" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "fit_score": { "type": "number", "minimum": 0, "maximum": 100 },
+    "score_breakdown": {
+      "type": "object",
+      "properties": {
+        "must_haves": { "type": "number" },
+        "nice_to_haves": { "type": "number" },
+        "seniority": { "type": "number" },
+        "preferences": { "type": "number" }
+      }
+    },
+    "dealbreakers_hit": { "type": "array", "items": { "type": "string" } },
+    "red_flags": { "type": "array", "items": { "type": "string" } },
+    "keywords": { "type": "array", "items": { "type": "string" }, "description": "JD terms worth mirroring where truthful" },
+    "angle": { "type": "string", "description": "One or two sentences: what to lead with for this job" },
+    "recommendation": { "enum": ["apply", "apply-with-note", "stretch", "skip"] },
+    "reason": { "type": "string" }
+  }
+}

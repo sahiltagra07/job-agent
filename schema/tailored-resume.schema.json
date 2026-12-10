@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jobagent/jobagent/schema/tailored-resume.schema.json",
+  "title": "jobagent tailored resume",
+  "description": "A resume for one job. Every piece of text that states a fact about the user cites record ids in `sources`. Checked by scripts/validate-resume.mjs.",
+  "type": "object",
+  "required": ["job_id", "record_updated_at", "basics", "sections"],
+  "properties": {
+    "job_id": { "type": "string" },
+    "record_updated_at": { "type": "string", "description": "record.json updated_at at tailoring time; stale if the record changed since" },
+    "basics": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "label": { "$ref": "#/$defs/cited" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "location": { "type": "string" },
+        "links": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "summary": { "$ref": "#/$defs/cited" },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "entries"],
+        "properties": {
+          "kind": { "enum": ["work", "projects", "education", "certificates", "skills"] },
+          "title": { "type": "string" },
+          "entries": { "type": "array", "items": { "$ref": "#/$defs/entry" } }
+        }
+      }
+    },
+    "change_log": {
+      "type": "array",
+      "description": "What was changed vs the record and why, shown to the user",
+      "items": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "cited": {
+      "type": "object",
+      "required": ["text", "sources"],
+      "properties": {
+        "text": { "type": "string" },
+        "sources": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "required": ["ref"],
+      "description": "ref is the record id of the role/project/education/certificate/skill. Header fields (name, position, dates) are copied from the record and must match it.",
+      "properties": {
+        "ref": { "type": "string" },
+        "name": { "type": "string" },
+        "position": { "type": "string" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "display": { "type": "string", "description": "For skills: the text shown, which must include the caveat for with-caveat skills" },
+        "bullets": { "type": "array", "items": { "$ref": "#/$defs/cited" } }
+      }
+    }
+  }
+}

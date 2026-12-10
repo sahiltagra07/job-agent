@@ -1,0 +1,14 @@
+# Never commit personal job-search data
+.jobagent/
+record.json
+!fixtures/**/record.json
+preferences.json
+*.bak.json
+applications.jsonl
+seen.jsonl
+resume.pdf
+resume.docx
+resume.html
+node_modules/
+.DS_Store
+.env

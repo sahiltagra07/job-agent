@@ -1,0 +1,18 @@
+{
+  "job_id": "orbit-payments-senior-react-native-engineer-000000",
+  "record_updated_at": "2026-11-01T10:00:00+05:30",
+  "basics": { "name": "Asha Verma" },
+  "summary": { "text": "Mobile engineer with 7 years of experience in React Native and Flutter.", "sources": ["basics"] },
+  "sections": [
+    { "kind": "work", "entries": [
+      { "ref": "w.lumen", "name": "Lumen Health (fictional)", "position": "Lead Mobile Engineer", "startDate": "2023-04", "bullets": [
+        { "text": "Migrated 20 legacy screens to React Native, cutting crash rate by 90%.", "sources": ["w.lumen.h1"] },
+        { "text": "Shipped the iOS checkout flow for 200k monthly users.", "sources": ["w.kite.h1"] },
+        { "text": "Built native Android modules in Kotlin.", "sources": ["w.lumen.h2"] },
+        { "text": "Managed the platform team's roadmap.", "sources": ["w.lumen.h2"] },
+        { "text": "Built a payments SDK.", "sources": ["w.lumen.h9"] }
+      ]}
+    ]},
+    { "kind": "skills", "entries": [ { "ref": "s.flutter" }, { "ref": "s.kotlin" }, { "ref": "s.go" } ] }
+  ]
+}

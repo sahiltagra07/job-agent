@@ -1,0 +1,30 @@
+{
+  "job_id": "orbit-payments-senior-react-native-engineer-000000",
+  "record_updated_at": "2026-12-01T10:00:00+05:30",
+  "basics": {
+    "name": "Asha Verma",
+    "label": { "text": "Senior Mobile Engineer — React Native, TypeScript, Swift", "sources": ["w.lumen", "s.rn", "s.ts", "s.swift"] },
+    "email": "asha.verma@example.com",
+    "location": "Pune, India"
+  },
+  "summary": { "text": "Mobile engineer with 5 years building consumer apps in React Native and Swift; led a 14-screen React Native migration that cut crash rate from 2.1% to 0.4%.", "sources": ["basics", "w.lumen.h1"] },
+  "sections": [
+    { "kind": "work", "entries": [
+      { "ref": "w.lumen", "name": "Lumen Health (fictional)", "position": "Senior Mobile Engineer", "startDate": "2023-04", "endDate": "Present", "bullets": [
+        { "text": "Led migration of 14 legacy WebView screens to React Native and TypeScript, reducing crash rate from 2.1% to 0.4%.", "sources": ["w.lumen.h1"] },
+        { "text": "Built an OpenAPI code-generation pipeline for the networking layer, replacing hand-written API clients.", "sources": ["w.lumen.h2"] },
+        { "text": "Mentored 3 junior mobile engineers through weekly pairing.", "sources": ["w.lumen.h3"] }
+      ]},
+      { "ref": "w.kite", "name": "Kite Commerce (fictional)", "position": "Mobile Engineer", "startDate": "2021-06", "endDate": "2023-03", "bullets": [
+        { "text": "Cut app launch time by 30% by deferring analytics SDK initialisation.", "sources": ["w.kite.h2"] },
+        { "text": "Shipped the iOS checkout flow in Swift and SwiftUI for about 200k monthly users.", "sources": ["w.kite.h1"] }
+      ]}
+    ]},
+    { "kind": "skills", "entries": [
+      { "ref": "s.rn" }, { "ref": "s.ts" }, { "ref": "s.swift" }, { "ref": "s.openapi" },
+      { "ref": "s.kotlin", "display": "Kotlin (working knowledge)" }
+    ]},
+    { "kind": "education", "entries": [ { "ref": "e.btech", "name": "Example Institute of Technology (fictional)", "startDate": "2017", "endDate": "2021" } ] }
+  ],
+  "change_log": ["Led with the crash-rate result to match 'performance and stability'", "Added Kotlin with caveat"]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "jobagent",
+  "owner": { "name": "jobagent contributors" },
+  "plugins": [
+    {
+      "name": "jobagent",
+      "source": "./",
+      "description": "A local, honest job-search agent: career record, job search, fit scoring, truthful resume tailoring, assisted applying with approval gates."
+    }
+  ]
+}

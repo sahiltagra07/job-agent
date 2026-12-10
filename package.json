@@ -1,0 +1,15 @@
+{
+  "name": "jobagent",
+  "version": "0.1.0",
+  "description": "A local, honest job-search agent built from skills: career record, job search, fit scoring, truthful resume tailoring, assisted applying.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "bin": { "ja": "scripts/ja.mjs" },
+  "scripts": {
+    "init": "node scripts/init.mjs",
+    "test": "node scripts/test.mjs",
+    "validate": "node scripts/validate-resume.mjs"
+  }
+}
