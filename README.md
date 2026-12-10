@@ -30,7 +30,7 @@ and helps you apply — with you approving every submit.
 | Skill | What it does |
 |---|---|
 | `persona` | Imports your resume + LinkedIn data export, interviews you from facts to motivations, writes the career record |
-| `job-search` | Public ATS APIs (Greenhouse, Lever, Ashby), job sites and web search → filtered, de-duplicated jobs |
+| `job-search` | Public ATS APIs (Greenhouse, Lever, Ashby, SmartRecruiters), company career sites and web search → filtered, de-duplicated jobs. Known sources for big companies: [`company-sources.md`](skills/job-search/company-sources.md) |
 | `jd-analyzer` | Requirements vs your record → fit score, gaps, red flags, recommendation |
 | `resume-tailor` | Reorders, rewords and selects — never adds — then validates and renders PDF |
 | `outreach-writer` | Cover letters, recruiter notes, referral asks, follow-ups, thank-yous |

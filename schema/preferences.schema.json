@@ -51,6 +51,21 @@
         "greenhouse_boards": { "type": "array", "items": { "type": "string" }, "description": "Board tokens, e.g. 'stripe'" },
         "lever_companies": { "type": "array", "items": { "type": "string" } },
         "ashby_boards": { "type": "array", "items": { "type": "string" } },
+        "smartrecruiters_companies": { "type": "array", "items": { "type": "string" }, "description": "SmartRecruiters company ids, e.g. 'DeliveryHero'" },
+        "career_sites": {
+          "type": "array",
+          "description": "Companies without a public ATS feed; see skills/job-search/company-sources.md",
+          "items": {
+            "type": "object",
+            "required": ["company", "access"],
+            "additionalProperties": false,
+            "properties": {
+              "company": { "type": "string" },
+              "url": { "type": "string", "description": "Careers page" },
+              "access": { "enum": ["feed", "page", "search-only"], "description": "feed: public job feed; page: read careers pages like a person (robots.txt allows); search-only: web search only, open postings only in the user's browser" }
+            }
+          }
+        },
         "linkedin_assisted": { "type": "boolean", "default": false },
         "other_sites": { "type": "array", "items": { "type": "string" }, "description": "e.g. naukri.com, wellfound.com, instahyre.com" }
       }
