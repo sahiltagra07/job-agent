@@ -10,7 +10,7 @@
 - [x] Daily headless run + scheduling docs
 - [x] Test suite + CI (Node 18/20/22)
 
-## v0.2 — local dashboard and review (this release)
+## v0.2 — local dashboard and review
 
 - [x] `ja dashboard`: zero-dependency local page (127.0.0.1 only, per-process token,
       origin + Host checks): pipeline board, fit scores, follow-up digests
@@ -23,12 +23,14 @@
 - [x] Daily scan fixes: runs from `~/.jobagent/bin` (macOS privacy), loads the plugin via
       `--plugin-dir`; `ja` falls back to the installed plugin
 - [x] Tests for review, revise and the dashboard API; CI privacy check
+
+## v0.3 — MCP server, adapters and dashboard v2
+
 - [ ] Persona questionnaire and resume-vs-record diff in the dashboard
 - [ ] Approval tokens: submits require a token minted only by the dashboard/CLI prompt —
       makes the approval gate enforceable in code, not just in instructions
-
-## v0.3 — MCP server and adapters
-
+- [ ] Dashboard UI revamp: cleaner layout and navigation, better pipeline board and
+      review screens
 - [ ] `packages/mcp-server`: expose search adapters, tracker, validator and renderer as MCP
       tools so any MCP client (not only Claude Code) can drive jobagent.
 - [ ] Source adapters as code: Greenhouse, Lever, Ashby, RSS, Adzuna — with fetch-level
@@ -39,6 +41,9 @@
 
 ## v0.4 — more of the pipeline
 
+- [ ] Faster, more targeted resume tailoring from the job description: map each
+      requirement to record entries, update only the bullets that matter, and re-check
+      with `ja validate` (reword and reorder only — never add facts)
 - [ ] DOCX rendering and more resume themes
 - [ ] JSON Resume import/export
 - [ ] Gmail/Outlook status detection (opt-in), calendar events for interviews
