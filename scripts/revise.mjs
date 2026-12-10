@@ -15,10 +15,11 @@ import { fileURLToPath } from 'node:url';
 import { REPO_ROOT, jobagentHome, homePath, writeJsonAtomic, nowIso, parseArgs } from './lib.mjs';
 import { jobDir, readReview } from './review.mjs';
 
-// Same allow-list as scripts/daily.sh: file + web tools, subagents, and jobagent's own scripts.
+// Same allow-list as scripts/daily.sh: file + web tools, subagents, and jobagent's own `ja`
+// launcher. Deliberately no general `node`: `node -e` could make requests or drive a browser.
 function allowedTools() {
   const home = jobagentHome();
-  return ['Read', 'Write', 'Edit', 'Glob', 'Grep', 'WebSearch', 'WebFetch', 'Skill', 'Task', 'Agent', `Bash(${home}/bin/ja:*)`, 'Bash(node:*)'];
+  return ['Read', 'Write', 'Edit', 'Glob', 'Grep', 'WebSearch', 'WebFetch', 'Skill', 'Task', 'Agent', `Bash(${home}/bin/ja:*)`];
 }
 
 function claudeEnv() {
@@ -47,7 +48,9 @@ export function readRevision(jobId) {
   try {
     const r = JSON.parse(fs.readFileSync(p, 'utf8'));
     // A run whose process vanished without recording an exit (e.g. machine slept/rebooted).
-    if (r.status === 'running' && !alive(r.pid)) return { ...r, status: 'unknown', error: 'the run ended while the dashboard was not watching it; check the log' };
+    // No pid yet = the runner is still starting (it writes its pid within a moment).
+    const starting = r.status === 'running' && !r.pid && Date.now() - Date.parse(r.started_at) < 30000;
+    if (r.status === 'running' && !starting && !alive(r.pid)) return { ...r, status: 'unknown', error: 'the run ended while the dashboard was not watching it; check the log' };
     return r;
   } catch {
     return null;
@@ -80,7 +83,10 @@ export function startRevision(jobId) {
 
   // A small detached runner owns the claude process and records its result itself, so the
   // outcome is saved even if the dashboard is restarted or closed mid-run.
+  // Written BEFORE spawning: the runner rewrites this file itself (with its pid) and records
+  // the result, so a fast-finishing runner can't have its result overwritten by us.
   const state = { status: 'running', started_at: nowIso(), log: logName, note: review.note };
+  writeJsonAtomic(statePath, state);
   const runner = spawn(process.execPath, [fileURLToPath(import.meta.url), '__run', jobId, logName, claude], {
     cwd: jobagentHome(),
     env,
@@ -88,9 +94,7 @@ export function startRevision(jobId) {
     detached: true,
   });
   runner.unref();
-  state.pid = runner.pid;
-  writeJsonAtomic(statePath, state);
-  return state;
+  return { ...state, pid: runner.pid };
 }
 
 /** Runner body: run claude for one job, then record how it ended. */
@@ -99,7 +103,7 @@ function runRevision(jobId, logName, claude) {
   const review = readReview(jobId);
   const state = { status: 'running', started_at: nowIso(), pid: process.pid, log: logName, note: review?.note || '' };
   writeJsonAtomic(statePath, state);
-  const out = fs.openSync(homePath('logs', logName), 'a');
+  const out = fs.openSync(homePath('logs', logName), 'a'); // closed when the runner exits
   fs.writeSync(out, `# ${nowIso()} revise ${jobId}\n# note: ${state.note}\n\n`);
   // Args are passed as an array (no shell), and the job id is already validated.
   // Plugin slash commands may not resolve in headless mode, so spell the workflow out.
