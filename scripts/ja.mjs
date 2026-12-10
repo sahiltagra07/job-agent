@@ -13,6 +13,8 @@ const COMMANDS = {
   dashboard: ['dashboard', 'local dashboard + application review at http://localhost:4477'],
   review: ['review', 'show review decisions made on the dashboard'],
   revise: ['revise', 'redraft an application after "Request changes" (headless)'],
+  demo: ['demo', 'seed a fictional demo pipeline to try the dashboard'],
+  'posting-guard': ['posting-guard', 'flag hidden text and AI-directed instructions in a posting'],
 };
 
 const [cmd, ...rest] = process.argv.slice(2);
