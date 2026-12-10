@@ -10,7 +10,7 @@ import net from 'node:net';
 import http from 'node:http';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
-import { REPO_ROOT } from './lib.mjs';
+import { REPO_ROOT, dueInfo, nextDate } from './lib.mjs';
 
 const tmpHome = fs.mkdtempSync(path.join(os.tmpdir(), 'jobagent-test-'));
 // review.mjs / revise.mjs read JOBAGENT_HOME at call time; set it before importing them below.
@@ -93,6 +93,30 @@ await test('seen / mark-seen', () => {
   run('tracker.mjs', 'mark-seen', 'zz');
   assert.equal(run('tracker.mjs', 'seen', 'zz').status, 0);
 });
+await test('dueInfo: next action today or past is due; future is not', () => {
+  const on = '2026-12-10', now = Date.parse('2026-12-10T12:00:00Z');
+  assert.equal(nextDate({ next_action: '2026-12-10: submit' }), '2026-12-10');
+  assert.equal(nextDate({ next_action: 'call back soon' }), null);
+  assert.deepEqual(dueInfo({ status: 'tailored', next_action: '2026-12-10: submit before posting closes' }, { on, now }), { overdue: false, reason: 'submit before posting closes' });
+  assert.equal(dueInfo({ status: 'shortlisted', next_action: '2026-12-08: decide' }, { on, now }).overdue, true);
+  assert.equal(dueInfo({ status: 'shortlisted', next_action: '2026-12-11: decide' }, { on, now }), null);
+  assert.equal(dueInfo({ status: 'found' }, { on, now }), null);
+});
+await test('dueInfo: stale applications need a follow-up', () => {
+  const on = '2026-12-10', now = Date.parse('2026-12-10T12:00:00Z');
+  assert.match(dueInfo({ status: 'applied', updated_at: '2026-12-01T10:00:00Z' }, { on, now }).reason, /follow up/);
+  assert.equal(dueInfo({ status: 'applied', updated_at: '2026-12-08T10:00:00Z' }, { on, now }), null);
+  assert.equal(dueInfo({ status: 'rejected', updated_at: '2026-11-01T10:00:00Z' }, { on, now }), null);
+});
+await test('tracker due lists rows with a next action due', () => {
+  run('tracker.mjs', 'add', '--job-id', 'j2', '--company', 'Beta', '--title', 'Android');
+  run('tracker.mjs', 'update', 'j2', '--next', '2020-01-01: overdue thing');
+  run('tracker.mjs', 'add', '--job-id', 'j3', '--company', 'Gamma', '--title', 'Web');
+  run('tracker.mjs', 'update', 'j3', '--next', '2999-01-01: far future');
+  const out = run('tracker.mjs', 'due').stdout;
+  assert.match(out, /j2/);
+  assert.doesNotMatch(out, /j3/);
+});
 
 // ---------------------------------------------------------------------------------------------
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -107,13 +131,13 @@ async function waitFor(fn, what, ms = 5000) {
 }
 
 /** A fictional prepared application: tracker row + the files the review covers. */
-function seedJob(home, id, { status = 'tailored' } = {}) {
+function seedJob(home, id, { status = 'tailored', next_action } = {}) {
   const dir = path.join(home, 'jobs', id);
   fs.mkdirSync(dir, { recursive: true });
   fs.mkdirSync(path.join(home, 'tracker'), { recursive: true });
   fs.appendFileSync(
     path.join(home, 'tracker', 'applications.jsonl'),
-    JSON.stringify({ job_id: id, company: 'Example Corp', title: 'iOS Engineer', status, created_at: '2026-12-01T10:00:00+05:30', history: [] }) + '\n',
+    JSON.stringify({ job_id: id, company: 'Example Corp', title: 'iOS Engineer', status, created_at: '2026-12-01T10:00:00+05:30', history: [], ...(next_action && { next_action }) }) + '\n',
   );
   fs.writeFileSync(path.join(dir, 'resume.json'), JSON.stringify({ job_id: id, basics: { name: 'Asha Verma', email: 'asha.verma@example.com' } }));
   fs.writeFileSync(path.join(dir, 'resume.pdf'), '%PDF-1.4 placeholder\n');
@@ -247,7 +271,7 @@ await test(`claude not on PATH → status "failed" with a clear error${sysClaude
 console.log('dashboard');
 const dashHome = fs.mkdtempSync(path.join(os.tmpdir(), 'jobagent-dash-'));
 const DJ = 'example-corp-ios-engineer-0a1b2c';
-seedJob(dashHome, DJ);
+seedJob(dashHome, DJ, { next_action: '2020-01-01: submit before posting closes' });
 const freePort = () =>
   new Promise((resolve, reject) => {
     const srv = net.createServer().once('error', reject);
@@ -299,6 +323,14 @@ try {
     assert.ok(job, 'job missing from state');
     assert.equal(job.review.decision, null);
     assert.equal(job.review.valid, false);
+  });
+  await test('GET /api/state includes next step and due fields', async () => {
+    const st = JSON.parse((await request(port, 'GET', '/api/state')).body);
+    assert.match(st.today, /^\d{4}-\d{2}-\d{2}$/);
+    const job = st.jobs.find((j) => j.job_id === DJ);
+    assert.equal(job.next_action, '2020-01-01: submit before posting closes');
+    assert.equal(job.next_date, '2020-01-01');
+    assert.deepEqual(job.due, { overdue: true, reason: 'submit before posting closes' });
   });
   await test('foreign Host header is refused (DNS rebinding)', async () => {
     assert.equal((await request(port, 'GET', '/api/state', { headers: { host: 'evil.com' } })).status, 403);

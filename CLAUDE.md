@@ -41,7 +41,7 @@ Windows). Skills call scripts through it so they work wherever the plugin is ins
 | `ja render <resume.json>` | Validate, then render to HTML + PDF (uses local Chrome/Edge/Chromium) |
 | `ja tracker <add\|update\|get\|list\|due\|stats\|seen\|mark-seen>` | Application tracker and seen-jobs dedupe |
 | `ja job-id --company C --title T [--url U]` | Stable id for a job |
-| `ja dashboard [--port 4477] [--no-auto-revise]` | Local dashboard (127.0.0.1 only): pipeline board, fit scores, and application review (approve / request changes / skip → `jobs/<id>/review.json`). "Request changes" starts `ja revise`. Never submits or sends. |
+| `ja dashboard [--port 4477] [--no-auto-revise]` | Local dashboard (127.0.0.1 only): due-today list, pipeline board/list, fit scores, and application review (approve / request changes / skip → `jobs/<id>/review.json`). "Request changes" starts `ja revise`. Never submits or sends. |
 | `ja review <job-id> \| list` | Show dashboard review decisions and whether they still match the files |
 | `ja demo [--home DIR] [--serve]` | Seed a fictional demo pipeline in a temp folder (never your real data) to try the dashboard |
 | `ja posting-guard --in FILE [--out CLEAN] [--json]` | Flag hidden HTML, invisible characters, look-alike letters and AI-directed instructions in a posting; writes a cleaned copy. Advisory. |
