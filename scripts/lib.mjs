@@ -88,6 +88,25 @@ export function nowIso() {
   );
 }
 
+/** Today's local date, YYYY-MM-DD. */
+export const today = () => nowIso().slice(0, 10);
+
+/** Date part of a tracker next_action ("YYYY-MM-DD: action"), or null. */
+export const nextDate = (row) => row.next_action?.match(/^(\d{4}-\d{2}-\d{2})/)?.[1] || null;
+
+/**
+ * Is a tracker row due for attention? Due when its next action date is today or past, or when an
+ * application in flight (applied/screening/interview) has not changed for `days` days.
+ * Returns null when not due, else { overdue, reason }.
+ */
+export function dueInfo(row, { days = 7, on = today(), now = Date.now() } = {}) {
+  const d = nextDate(row);
+  if (d && d <= on) return { overdue: d < on, reason: row.next_action.slice(d.length).replace(/^[\s:–-]+/, '') || 'Next action due' };
+  if (['applied', 'screening', 'interview'].includes(row.status) && Date.parse(row.updated_at) < now - days * 864e5)
+    return { overdue: true, reason: `No change for ${days}+ days: follow up` };
+  return null;
+}
+
 /** Minimal --flag value parser. Returns { _: positional[], flag: value|true }. */
 export function parseArgs(argv) {
   const out = { _: [] };

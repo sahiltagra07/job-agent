@@ -29,8 +29,8 @@
 - [ ] Persona questionnaire and resume-vs-record diff in the dashboard
 - [ ] Approval tokens: submits require a token minted only by the dashboard/CLI prompt —
       makes the approval gate enforceable in code, not just in instructions
-- [ ] Dashboard UI revamp: cleaner layout and navigation, better pipeline board and
-      review screens
+- [x] Dashboard UI revamp: new layout, light/dark themes, Due today panel, board and list
+      views, job details drawer, redesigned review screen
 - [ ] `packages/mcp-server`: expose search adapters, tracker, validator and renderer as MCP
       tools so any MCP client (not only Claude Code) can drive jobagent.
 - [ ] Source adapters as code: Greenhouse, Lever, Ashby, RSS, Adzuna — with fetch-level

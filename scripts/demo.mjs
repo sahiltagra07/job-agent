@@ -35,6 +35,14 @@ fs.copyFileSync(path.join(REPO_ROOT, 'fixtures/persona/record.json'), path.join(
 const baseResume = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'fixtures/resumes/good.json'), 'utf8'));
 const write = (file, data) => fs.writeFileSync(file, typeof data === 'string' ? data : JSON.stringify(data, null, 2) + '\n');
 const daysAgo = (n) => new Date(Date.now() - n * 864e5).toISOString();
+const dayFromNow = (n) => { const d = new Date(Date.now() + n * 864e5); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+// Next actions, so "Due today" and the cards' next steps have something to show.
+const NEXT = {
+  'Orbit Payments': [0, 'posting closes today'],
+  'Juniper Bank': [0, 'decide whether to prepare'],
+  'Lattice Travel': [7, 'follow up with the recruiter'],
+  'Cobalt Media': [2, 'interview, 3 pm'],
+};
 
 // [company, title, location, status, fit, recommendation, prepared?, review decision]
 const JOBS = [
@@ -52,6 +60,7 @@ for (const [i, [company, title, location, status, fit, rec, prepared, decision]]
   const id = node('job-id.mjs', '--company', company, '--title', title).trim();
   node('tracker.mjs', 'add', '--job-id', id, '--company', company, '--title', title, '--location', location, '--fit', String(fit), '--source', 'demo', '--url', `https://example.com/jobs/${id}`);
   if (status !== 'found') node('tracker.mjs', 'update', id, '--status', status);
+  if (NEXT[company]) node('tracker.mjs', 'update', id, '--next', `${dayFromNow(NEXT[company][0])}: ${NEXT[company][1]}`);
   const dir = path.join(home, 'jobs', id);
   fs.mkdirSync(dir, { recursive: true });
   write(path.join(dir, 'jd.md'), `---\ncompany: "${company}"\ntitle: "${title}"\nlocation: "${location}"\nsource: demo (fictional)\n---\n\nA fictional posting used for the jobagent demo.\n`);

@@ -10,7 +10,7 @@
 //   seen    ID                  exit 0 if the job was seen before, 1 if not
 //   mark-seen ID [ID ...]       record job ids as seen (dedupe for alerts)
 import fs from 'node:fs';
-import { homePath, nowIso, parseArgs, readJsonl, writeJsonl } from './lib.mjs';
+import { dueInfo, homePath, nowIso, parseArgs, readJsonl, today, writeJsonl } from './lib.mjs';
 
 const STATUSES = ['found', 'shortlisted', 'tailored', 'applied', 'screening', 'interview', 'offer', 'rejected', 'withdrawn', 'archived'];
 const FILE = homePath('tracker', 'applications.jsonl');
@@ -35,7 +35,6 @@ function line(r) {
   const fit = r.fit_score !== undefined ? String(r.fit_score).padStart(3) : '  -';
   return `${r.status.padEnd(11)} ${fit}  ${r.job_id}  ${r.title} — ${r.company}${r.next_action ? `  [next: ${r.next_action}]` : ''}`;
 }
-const today = () => nowIso().slice(0, 10);
 
 switch (cmd) {
   case 'add': {
@@ -118,13 +117,7 @@ switch (cmd) {
 
   case 'due': {
     const days = Number(str(args.days) || 7);
-    const cutoff = Date.now() - days * 864e5;
-    const t = today();
-    const rows = load().filter((r) => {
-      const nextDate = r.next_action?.match(/^(\d{4}-\d{2}-\d{2})/)?.[1];
-      if (nextDate && nextDate <= t) return true;
-      return ['applied', 'screening', 'interview'].includes(r.status) && Date.parse(r.updated_at) < cutoff;
-    });
+    const rows = load().filter((r) => dueInfo(r, { days }));
     if (!rows.length) console.log('(nothing due)');
     rows.forEach((r) => console.log(line(r)));
     break;

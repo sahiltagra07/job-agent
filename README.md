@@ -108,7 +108,16 @@ searches, scores and pre-drafts while you sleep, and never applies.
 A local page (`ja dashboard`, bound to 127.0.0.1) showing your whole pipeline: fit scores,
 what needs review, what's approved, and follow-ups.
 
-![jobagent dashboard: pipeline board with fit scores and a review queue](docs/images/dashboard.png)
+- **Due today**: posting deadlines and follow-ups from each job's next action
+  (`ja tracker update <id> --next "YYYY-MM-DD: what to do"`).
+- **Review queue**: every prepared application, with its review state.
+- **Pipeline**: a board (Found → Shortlisted → Ready to apply → Applied → Interviewing) or a
+  list view, filtered by company, role or fit. Click any job for its details, fit reasons, red
+  flags, files and history.
+- Light and dark themes (follows your system until you pick one). Links like `#job=<id>` and
+  `#review=<id>` open a job or its review directly.
+
+![jobagent dashboard: due today, review queue and pipeline board with fit scores](docs/images/dashboard.png)
 
 ## Review and approval flow
 

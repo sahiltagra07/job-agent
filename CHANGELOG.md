@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- Dashboard redesign: new layout and spacing, light and dark themes with a toggle, a fit
+  filter (Any / 70+ / 80+), board and list views, a job details drawer, and a redesigned
+  application review screen. System fonts only; the page still loads nothing from the internet.
+
+### Added
+- "Due today" panel and a next-step line on every job, from the tracker's `next_action` dates
+  and stale applications. `/api/state` now includes `next_action`, `next_date`, `due` and `today`.
+- `#job=<id>` links open a job's details; `?theme=light|dark` and `?view=board|list` set the
+  theme and view.
+- `ja demo` seeds next actions so the demo shows due items.
+
+### Fixed
+- `ja tracker due` and the dashboard share one rule for what is due (`dueInfo` in `lib.mjs`).
+
 ## 0.2.0 — 2026-12-10
 
 ### Added
